@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استراحة يحيى عراش</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* التصميم العام */
+body{
+  margin:0;
+  font-family:'Tajawal',sans-serif;
+  background:#0f172a;
+  color:white;
+  transition:0.4s;
+}
+
+/* الوضع الفاتح */
+body.light{
+  background:#f1f5f9;
+  color:#111827;
+}
+body.light .matchCard{
+  background:white;
+  color:#111827;
+}
+body.light .headerOverlay{
+  background:rgba(255,255,255,0.2);
+}
+
+/* شاشة الترحيب */
+#welcomeScreen{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:linear-gradient(160deg,#020617,#0f172a);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+}
+.welcomeLogo{
+  width:200px;
+  border-radius:25px;
+  box-shadow:0 0 60px rgba(56,189,248,0.9);
+  animation:zoom 2s;
+}
+@keyframes zoom{
+  0%{transform:scale(0.5);opacity:0;}
+  100%{transform:scale(1);opacity:1;}
+}
+.welcomeTitle{
+  font-size:32px;
+  margin-top:20px;
+  font-weight:bold;
+}
+.welcomeText{
+  opacity:0.8;
+  margin-top:8px;
+}
+
+/* شريط الملعب */
+.header{
+  height:170px;
+  background-image:url("https://images.unsplash.com/photo-1574629810360-7efbbe195018");
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 30px rgba(0,0,0,0.7);
+}
+.headerOverlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.55);
+}
+.headerContent{
+  position:relative;
+  text-align:center;
+  z-index:1;
+}
+.pageTitle{
+  font-size:28px;
+  font-weight:bold;
+}
+.date{
+  color:#38bdf8;
+  margin-top:6px;
+}
+
+/* الأزرار */
+.iconBtn{
+  width:46px;
+  height:46px;
+  border:none;
+  border-radius:50%;
+  font-size:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  position:absolute;
+  box-shadow:0 5px 15px rgba(0,0,0,0.6);
+  transition:0.3s;
+  z-index:10;
+}
+.iconBtn:hover{
+  transform:scale(1.1);
+}
+.infoBtn{top:15px;left:15px;background:#3b82f6;}
+.modeBtn{top:15px;right:15px;background:#6366f1;}
+.exitBtn{top:15px;right:70px;background:#ef4444;}
+
+/* المباريات */
+.matches{
+  padding:20px;
+  max-width:650px;
+  margin:auto;
+}
+
+/* بطاقة المباراة */
+.matchCard{
+  background:linear-gradient(145deg,#1e293b,#0f172a);
+  padding:22px;
+  border-radius:18px;
+  margin:15px 0;
+  box-shadow:0 10px 30px rgba(0,0,0,0.6);
+  transition:0.3s;
+  text-align:center;
+}
+.matchCard:hover{transform:translateY(-5px);}
+.league{color:#38bdf8;font-size:18px;margin-bottom:8px;}
+.teams{font-size:22px;margin:10px 0;font-weight:bold;}
+.time{color:#facc15;}
+
+/* الإشعار */
+.notification{
+  position:fixed;
+  top:190px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#22c55e;
+  padding:10px 25px;
+  border-radius:12px;
+  display:none;
+  box-shadow:0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* نافذة المعلومات */
+.about{
+  position:fixed;
+  top:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.aboutContent{
+  background:#1e293b;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+}
+.dev{
+  color:#facc15;
+  font-weight:bold;
+}
+
+/* شريط الأخبار أسفل الصفحة */
+.newsBar{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:#ef4444;
+  color:white;
+  padding:10px 0;
+  font-size:18px;
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+/* النص المتحرك من اليسار إلى اليمين كامل */
+.newsBar span{
+  display:inline-block;
+  white-space:nowrap;
+  animation:scrollNews 20s linear infinite;
+}
+@keyframes scrollNews{
+  0% { transform:translateX(-100%); }
+  100% { transform:translateX(100%); }
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- شاشة الترحيب -->
+<div id="welcomeScreen">
+  <img src="https://i.ibb.co/ycVtK8Yz/logo-png.jpg" class="welcomeLogo">
+  <div class="welcomeTitle">استراحة يحيى عراش</div>
+  <div class="welcomeText">مرحباً بكم في متابعة مباريات اليوم ⚽</div>
+</div>
+
+<!-- شريط الملعب -->
+<div class="header">
+  <div class="headerOverlay"></div>
+  <button class="iconBtn infoBtn" onclick="openAbout()">ℹ️</button>
+  <button class="iconBtn exitBtn" onclick="exitApp()">🚪</button>
+  <button id="modeBtn" class="iconBtn modeBtn" onclick="toggleMode()">🌙</button>
+  <div class="headerContent">
+    <div class="pageTitle">⚽ مباريات اليوم</div>
+    <div id="date" class="date"></div>
+  </div>
+</div>
+
+<div id="notify" class="notification"></div>
+<div id="matches" class="matches"></div>
+
+<!-- نافذة المعلومات -->
+<div id="aboutBox" class="about">
+  <div class="aboutContent">
+    <h2>استراحة يحيى عراش</h2>
+    <p>تطبيق لعرض المباريات التي ستتابعها الاستراحة</p>
+    <p class="dev">  تم الصميم بواسطة: أيمن عذيق + يحيى عراش</p>
+    <button onclick="closeAbout()">إغلاق</button>
+  </div>
+</div>
+
+<!-- شريط الأخبار -->
+<div class="newsBar">
+  <span>أهلاً وسهلاً بك أخي الكريم في تطبيق استراحة يحيى عراش، يشرفنا ويسعدنا حضورك معنا لمتابعة مباراة فريقك المفضل هنا يتم عرض جدول المباريات التي تستطيع أن تشاهدها في استراحتنا ⚽</span>
+</div>
+
+<script>
+/* شاشة الترحيب */
+setTimeout(() => {
+  document.getElementById("welcomeScreen").style.display = "none"
+}, 3500)
+
+/* التاريخ */
+function showDate(){
+  let d=new Date()
+  let days=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]
+  let day=days[d.getDay()]
+  let date=d.getDate()+"-"+(d.getMonth()+1)+"-"+d.getFullYear()
+  document.getElementById("date").innerText=day+" | "+date
+}
+showDate()
+
+/* الوضع الليلي */
+function toggleMode(){
+  document.body.classList.toggle("light")
+  let btn=document.getElementById("modeBtn")
+  btn.innerHTML=document.body.classList.contains("light")?"☀️":"🌙"
+}
+
+/* Google Sheet */
+const sheetURL = "https://docs.google.com/spreadsheets/d/1hqf3df_AT7BRlrYvEwsXj1BKfexDiUdJyLJvpgqJZZY/export?format=csv"
+function loadMatches(){
+  fetch(sheetURL)
+  .then(res=>res.text())
+  .then(data=>{
+    let rows = data.split("\n").slice(1)
+    let container = document.getElementById("matches")
+    container.innerHTML = ""
+    rows.forEach(r=>{
+      if(r.trim()=="") return
+      let c = r.split(/,|;/)
+      container.innerHTML += `
+        <div class="matchCard">
+          <div class="league">🏆 ${c[0]} 🏆</div>
+          <div class="teams">⚽ ${c[1]} 🆚 ${c[2]} ⚽</div>
+          <div class="time">⏰ ${c[3]}</div>
+        </div>
+      `
+    })
+  })
+}
+loadMatches()
+setInterval(loadMatches,30000)
+
+/* معلومات */
+function openAbout(){document.getElementById("aboutBox").style.display="flex"}
+function closeAbout(){document.getElementById("aboutBox").style.display="none"}
+
+/* خروج */
+function exitApp(){if(confirm("أخي الكريم هل تريد الخروج؟")){window.close()}}
+
+</script>
+</body>
+</html>
